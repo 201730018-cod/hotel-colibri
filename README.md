@@ -127,4 +127,17 @@ Content-Type: application/json
 
 ## Uso de inteligencia artificial
 
-_(Completar por el equipo.)_ Se utilizó **Claude (Anthropic)** como asistente para: _[describir, p. ej. generar la estructura inicial del proyecto, revisar el cumplimiento de los contratos SOAP, redactar el borrador del documento de diseño]_. Todo el código fue revisado por el equipo y cada integrante puede explicarlo y modificarlo.
+**Herramienta:** Claude (Anthropic), usado como asistente de programación dentro de la aplicación Claude Code.
+
+**Para qué se usó:**
+
+| Parte del proyecto | Uso de la IA |
+|---|---|
+| Servicios SOAP (`soap/`) | Generar el código de `divisas_service.py` y `pagos_service.py` a partir de los contratos de la sección 5 del proyecto (operaciones, tipos obligatorios, reglas y Faults) |
+| API REST (`api/`) | Generar la estructura del proyecto Spring Boot: entidades JPA, repositorios, servicios con las reglas de negocio, controladores, clientes SOAP a partir de los WSDL y el manejo de errores con ProblemDetail |
+| Semántica | Proponer el mapeo de las respuestas JSON al vocabulario de schema.org (JSON-LD) |
+| Documentación | Redactar el borrador del documento de arquitectura y diseño, este README y la colección de Postman |
+| Pruebas | Ejecutar pruebas de los servicios y de la API para verificar los resultados esperados de la sección 8 |
+| Aprendizaje | Explicar conceptos (SOAP, WSDL, Faults, REST, JPA, JSON-LD) y resolver errores de configuración del entorno |
+
+**Qué hizo el equipo:** definió los requisitos a partir del documento del proyecto, revisó y probó el código, ejecutó los casos de prueba en Postman, generó las evidencias y tomó las decisiones de diseño. Cada integrante revisó el código y puede explicarlo y modificarlo en la defensa.
