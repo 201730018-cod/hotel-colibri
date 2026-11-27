@@ -1,0 +1,662 @@
+{
+  "info": {
+    "name": "Hotel Colibrí - API REST",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Casos de prueba del proyecto final (Avance 1). Ejecutar en orden con los tres servicios encendidos."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/v1"
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Contratos WSDL",
+      "item": [
+        {
+          "name": "WSDL divisas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8001/?wsdl",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8001",
+              "path": [
+                ""
+              ],
+              "query": [
+                {
+                  "key": "wsdl",
+                  "value": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "WSDL pagos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8002/?wsdl",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8002",
+              "path": [
+                ""
+              ],
+              "query": [
+                {
+                  "key": "wsdl",
+                  "value": null
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Casos obligatorios (Avance 1)",
+      "item": [
+        {
+          "name": "Caso 01 - Monedas disponibles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/divisas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "divisas"
+              ]
+            },
+            "description": "200 · al menos MXN, USD, EUR y CAD"
+          }
+        },
+        {
+          "name": "Caso 02 - Crear reserva 102 (15-18 ene 2027)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            },
+            "description": "201 · Location · PENDIENTE · total 5,400.00 MXN",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroHabitacion\": \"102\",\n  \"fechaEntrada\": \"2027-01-15\",\n  \"fechaSalida\": \"2027-01-18\",\n  \"numHuespedes\": 2,\n  \"huesped\": {\n    \"nombre\": \"Ana Torres\",\n    \"email\": \"ana@correo.mx\",\n    \"telefono\": \"5512345678\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Caso 03 - Reserva traslapada 102 (17-19 ene)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            },
+            "description": "409 · habitación ocupada",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroHabitacion\": \"102\",\n  \"fechaEntrada\": \"2027-01-17\",\n  \"fechaSalida\": \"2027-01-19\",\n  \"numHuespedes\": 2,\n  \"huesped\": {\n    \"nombre\": \"Ana Torres\",\n    \"email\": \"ana@correo.mx\",\n    \"telefono\": \"5512345678\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Caso 04 - Salida anterior a la entrada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            },
+            "description": "400",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroHabitacion\": \"101\",\n  \"fechaEntrada\": \"2027-02-10\",\n  \"fechaSalida\": \"2027-02-05\",\n  \"numHuespedes\": 1,\n  \"huesped\": {\n    \"nombre\": \"Ana Torres\",\n    \"email\": \"ana@correo.mx\",\n    \"telefono\": \"5512345678\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Caso 05 - 4 huéspedes en la 102",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            },
+            "description": "422 · capacidad excedida",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroHabitacion\": \"102\",\n  \"fechaEntrada\": \"2027-03-01\",\n  \"fechaSalida\": \"2027-03-03\",\n  \"numHuespedes\": 4,\n  \"huesped\": {\n    \"nombre\": \"Ana Torres\",\n    \"email\": \"ana@correo.mx\",\n    \"telefono\": \"5512345678\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Caso 06a - Cotizar en USD",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1/cotizacion?moneda=USD",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1",
+                "cotizacion"
+              ],
+              "query": [
+                {
+                  "key": "moneda",
+                  "value": "USD"
+                }
+              ]
+            },
+            "description": "200 · 300.00 USD"
+          }
+        },
+        {
+          "name": "Caso 06b - Cotizar en EUR",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1/cotizacion?moneda=EUR",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1",
+                "cotizacion"
+              ],
+              "query": [
+                {
+                  "key": "moneda",
+                  "value": "EUR"
+                }
+              ]
+            },
+            "description": "200 · 257.14 EUR"
+          }
+        },
+        {
+          "name": "Caso 06c - Cotizar en CAD",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1/cotizacion?moneda=CAD",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1",
+                "cotizacion"
+              ],
+              "query": [
+                {
+                  "key": "moneda",
+                  "value": "CAD"
+                }
+              ]
+            },
+            "description": "200 · 415.38 CAD"
+          }
+        },
+        {
+          "name": "Caso 07 - Cotizar en JPY",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1/cotizacion?moneda=JPY",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1",
+                "cotizacion"
+              ],
+              "query": [
+                {
+                  "key": "moneda",
+                  "value": "JPY"
+                }
+              ]
+            },
+            "description": "400 · moneda no soportada"
+          }
+        },
+        {
+          "name": "Caso 14 - Disponibles 15-18 ene para 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/habitaciones?entrada=2027-01-15&salida=2027-01-18&huespedes=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "habitaciones"
+              ],
+              "query": [
+                {
+                  "key": "entrada",
+                  "value": "2027-01-15"
+                },
+                {
+                  "key": "salida",
+                  "value": "2027-01-18"
+                },
+                {
+                  "key": "huespedes",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "200 · la habitación 102 no aparece"
+          }
+        },
+        {
+          "name": "Caso 17 - Consultar una reserva (JSON-LD)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1"
+              ]
+            },
+            "description": "200 · @context y @type LodgingReservation"
+          }
+        },
+        {
+          "name": "Caso 18 - Cotizar con divisas apagado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1/cotizacion?moneda=USD",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1",
+                "cotizacion"
+              ],
+              "query": [
+                {
+                  "key": "moneda",
+                  "value": "USD"
+                }
+              ]
+            },
+            "description": "Detener divisas_service.py antes de enviar. 503 · sin trazas internas"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Habitaciones",
+      "item": [
+        {
+          "name": "Listar habitaciones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/habitaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "habitaciones"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Consultar habitación 102",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/habitaciones/102",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "habitaciones",
+                "102"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Alta de habitación 301",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/habitaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "habitaciones"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": \"301\",\n  \"tipo\": \"SUITE\",\n  \"capacidad\": 3,\n  \"precioPorNoche\": 4200.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Modificar habitación 301",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/habitaciones/301",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "habitaciones",
+                "301"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": \"301\",\n  \"tipo\": \"SUITE\",\n  \"capacidad\": 3,\n  \"precioPorNoche\": 4500.0,\n  \"activa\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Desactivar / eliminar habitación 301",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/habitaciones/301",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "habitaciones",
+                "301"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Huéspedes",
+      "item": [
+        {
+          "name": "Listar huéspedes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/huespedes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "huespedes"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Alta de huésped",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/huespedes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "huespedes"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Luis Pérez\",\n  \"email\": \"luis@correo.mx\",\n  \"telefono\": \"5598765432\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Alta con correo inválido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/huespedes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "huespedes"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Luis\",\n  \"email\": \"correo-mal\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Consultar huésped 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/huespedes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "huespedes",
+                "1"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservas",
+      "item": [
+        {
+          "name": "Listar reservas PENDIENTE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas?estado=PENDIENTE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "PENDIENTE"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Listar reservas del huésped 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas?huespedId=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ],
+              "query": [
+                {
+                  "key": "huespedId",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    }
+  ]
+}

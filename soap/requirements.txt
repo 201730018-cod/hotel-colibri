@@ -1,0 +1,5 @@
+# Servicios SOAP del Hotel Colibrí (Python 3.11)
+spyne==2.14.0
+lxml>=5.0
+# Opcional: cliente para probar los servicios desde Python
+zeep>=4.2

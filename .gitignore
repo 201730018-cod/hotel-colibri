@@ -1,0 +1,18 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Java / Maven
+api/target/
+*.class
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Credenciales locales
+.env
+*.local.properties
