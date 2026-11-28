@@ -142,3 +142,4 @@ Content-Type: application/json
 | Aprendizaje | Explicar conceptos (SOAP, WSDL, Faults, REST, JPA, JSON-LD) y resolver errores de configuración del entorno |
 
 **Qué hizo el equipo:** definió los requisitos a partir del documento del proyecto, revisó y probó el código, ejecutó los casos de prueba en Postman, generó las evidencias y tomó las decisiones de diseño. Cada integrante revisó el código y puede explicarlo y modificarlo en la defensa.
+.
