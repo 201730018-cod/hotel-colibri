@@ -16,6 +16,7 @@ Cliente (Postman) ──HTTP/JSON-LD──▶ API REST :8080 ──SOAP──▶
 |---|---|
 | Jack Brandon Espinosa Nuñez | _(por completar)_ |
 | Roberto Lievana Perez | _(por completar)_ |
+| Jaqueline Lopoez Alvarez | _(por completar)_ |
 
 ## Estado del proyecto (Avance 1)
 
