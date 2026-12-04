@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.huesped;
+package mx.hotelcolibri.api.entity;
 
 import jakarta.persistence.*;
 

@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.habitacion;
+package mx.hotelcolibri.api.controller;
 
 import java.net.URI;
 import java.time.LocalDate;
@@ -14,6 +14,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import mx.hotelcolibri.api.semantica.JsonLd;
+import mx.hotelcolibri.api.entity.Habitacion;
+import mx.hotelcolibri.api.dto.HabitacionRequest;
+import mx.hotelcolibri.api.service.HabitacionService;
 
 /**
  * Capacidades 1 y 2: alta, consulta, modificación y desactivación de habitaciones,

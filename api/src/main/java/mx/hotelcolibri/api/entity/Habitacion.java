@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.habitacion;
+package mx.hotelcolibri.api.entity;
 
 import java.math.BigDecimal;
 

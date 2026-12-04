@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.habitacion;
+package mx.hotelcolibri.api.repository;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -7,6 +7,7 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import mx.hotelcolibri.api.entity.Habitacion;
 
 public interface HabitacionRepository extends JpaRepository<Habitacion, Long> {
 
@@ -28,7 +29,7 @@ public interface HabitacionRepository extends JpaRepository<Habitacion, Long> {
               and not exists (
                   select r from Reserva r
                   where r.habitacion = h
-                    and r.estado <> mx.hotelcolibri.api.reserva.EstadoReserva.CANCELADA
+                    and r.estado <> mx.hotelcolibri.api.entity.EstadoReserva.CANCELADA
                     and r.fechaEntrada < :salida
                     and r.fechaSalida > :entrada)
             order by h.numero

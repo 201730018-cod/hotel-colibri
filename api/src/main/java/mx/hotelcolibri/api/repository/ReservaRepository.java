@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.reserva;
+package mx.hotelcolibri.api.repository;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -6,6 +6,8 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import mx.hotelcolibri.api.entity.EstadoReserva;
+import mx.hotelcolibri.api.entity.Reserva;
 
 public interface ReservaRepository extends JpaRepository<Reserva, Long> {
 
@@ -16,7 +18,7 @@ public interface ReservaRepository extends JpaRepository<Reserva, Long> {
     @Query("""
             select count(r) > 0 from Reserva r
             where r.habitacion.id = :habitacionId
-              and r.estado <> mx.hotelcolibri.api.reserva.EstadoReserva.CANCELADA
+              and r.estado <> mx.hotelcolibri.api.entity.EstadoReserva.CANCELADA
               and r.fechaEntrada < :salida
               and r.fechaSalida > :entrada
             """)

@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.reserva;
+package mx.hotelcolibri.api.service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -9,11 +9,14 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import mx.hotelcolibri.api.error.ApiException;
-import mx.hotelcolibri.api.habitacion.Habitacion;
-import mx.hotelcolibri.api.habitacion.HabitacionRepository;
-import mx.hotelcolibri.api.huesped.Huesped;
-import mx.hotelcolibri.api.huesped.HuespedService;
 import mx.hotelcolibri.api.soap.DivisasClient;
+import mx.hotelcolibri.api.entity.EstadoReserva;
+import mx.hotelcolibri.api.entity.Habitacion;
+import mx.hotelcolibri.api.repository.HabitacionRepository;
+import mx.hotelcolibri.api.entity.Huesped;
+import mx.hotelcolibri.api.entity.Reserva;
+import mx.hotelcolibri.api.repository.ReservaRepository;
+import mx.hotelcolibri.api.dto.ReservaRequest;
 
 @Service
 public class ReservaService {

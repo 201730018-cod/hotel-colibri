@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.divisas;
+package mx.hotelcolibri.api.controller;
 
 import java.util.LinkedHashMap;
 import java.util.List;

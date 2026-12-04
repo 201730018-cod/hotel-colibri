@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.habitacion;
+package mx.hotelcolibri.api.dto;
 
 import java.math.BigDecimal;
 
@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
+import mx.hotelcolibri.api.entity.TipoHabitacion;
 
 /** Cuerpo para dar de alta o modificar una habitación. */
 public record HabitacionRequest(

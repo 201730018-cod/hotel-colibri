@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.reserva;
+package mx.hotelcolibri.api.controller;
 
 import java.math.BigDecimal;
 import java.net.URI;
@@ -14,6 +14,10 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import mx.hotelcolibri.api.error.ApiException;
 import mx.hotelcolibri.api.semantica.JsonLd;
+import mx.hotelcolibri.api.entity.EstadoReserva;
+import mx.hotelcolibri.api.entity.Reserva;
+import mx.hotelcolibri.api.dto.ReservaRequest;
+import mx.hotelcolibri.api.service.ReservaService;
 
 /** Capacidades 4, 5 y 7: crear, consultar y listar reservas, y cotizarlas en otra moneda. */
 @RestController

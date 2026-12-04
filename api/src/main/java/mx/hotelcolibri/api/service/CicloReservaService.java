@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.reserva;
+package mx.hotelcolibri.api.service;
 
 import java.math.BigDecimal;
 import java.util.EnumSet;
@@ -12,6 +12,11 @@ import org.springframework.stereotype.Service;
 import mx.hotelcolibri.api.error.ApiException;
 import mx.hotelcolibri.api.soap.DivisasClient;
 import mx.hotelcolibri.api.soap.PagosClient;
+import mx.hotelcolibri.api.entity.EstadoReserva;
+import mx.hotelcolibri.api.dto.FacturaRequest;
+import mx.hotelcolibri.api.dto.PagoRequest;
+import mx.hotelcolibri.api.entity.Reserva;
+import mx.hotelcolibri.api.repository.ReservaRepository;
 
 /**
  * Ciclo de vida de una reserva (sección 6.3): pagar, facturar, cancelar, registrar llegada y salida.

@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.huesped;
+package mx.hotelcolibri.api.controller;
 
 import java.net.URI;
 import java.util.List;
@@ -12,6 +12,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import mx.hotelcolibri.api.semantica.JsonLd;
+import mx.hotelcolibri.api.entity.Huesped;
+import mx.hotelcolibri.api.dto.HuespedRequest;
+import mx.hotelcolibri.api.service.HuespedService;
 
 /** Capacidad 3 (opcional): alta, consulta y modificación de huéspedes. */
 @RestController

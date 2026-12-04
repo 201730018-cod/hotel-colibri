@@ -1,11 +1,9 @@
-package mx.hotelcolibri.api.reserva;
+package mx.hotelcolibri.api.entity;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 import jakarta.persistence.*;
-import mx.hotelcolibri.api.habitacion.Habitacion;
-import mx.hotelcolibri.api.huesped.Huesped;
 
 @Entity
 @Table(name = "reservas")

@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.huesped;
+package mx.hotelcolibri.api.service;
 
 import java.util.List;
 
@@ -6,6 +6,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import mx.hotelcolibri.api.error.ApiException;
+import mx.hotelcolibri.api.entity.Huesped;
+import mx.hotelcolibri.api.repository.HuespedRepository;
+import mx.hotelcolibri.api.dto.HuespedRequest;
 
 @Service
 public class HuespedService {

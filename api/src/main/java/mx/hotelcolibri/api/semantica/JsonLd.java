@@ -4,9 +4,9 @@ import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import mx.hotelcolibri.api.habitacion.Habitacion;
-import mx.hotelcolibri.api.huesped.Huesped;
-import mx.hotelcolibri.api.reserva.Reserva;
+import mx.hotelcolibri.api.entity.Habitacion;
+import mx.hotelcolibri.api.entity.Huesped;
+import mx.hotelcolibri.api.entity.Reserva;
 
 /**
  * Convierte las entidades del hotel a JSON-LD con el vocabulario de schema.org (sección 6.6).

@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.reserva;
+package mx.hotelcolibri.api.controller;
 
 import java.net.URI;
 import java.util.LinkedHashMap;
@@ -12,6 +12,10 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import mx.hotelcolibri.api.semantica.JsonLd;
+import mx.hotelcolibri.api.service.CicloReservaService;
+import mx.hotelcolibri.api.dto.FacturaRequest;
+import mx.hotelcolibri.api.dto.PagoRequest;
+import mx.hotelcolibri.api.entity.Reserva;
 
 /**
  * Capacidades 8, 9 y 10: pagar, facturar, cancelar, registrar llegada y registrar salida.

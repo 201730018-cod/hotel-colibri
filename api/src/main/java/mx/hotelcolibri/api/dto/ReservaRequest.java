@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.reserva;
+package mx.hotelcolibri.api.dto;
 
 import java.time.LocalDate;
 
@@ -6,7 +6,6 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import mx.hotelcolibri.api.huesped.HuespedRequest;
 
 /**
  * Cuerpo para crear una reserva. El cliente NUNCA envía el precio (regla 4).

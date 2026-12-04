@@ -7,10 +7,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import mx.hotelcolibri.api.entity.Habitacion;
+import mx.hotelcolibri.api.repository.HabitacionRepository;
+import mx.hotelcolibri.api.entity.TipoHabitacion;
 
-import mx.hotelcolibri.api.habitacion.Habitacion;
-import mx.hotelcolibri.api.habitacion.HabitacionRepository;
-import mx.hotelcolibri.api.habitacion.TipoHabitacion;
 
 /** Al arrancar, asegura que existan las habitaciones iniciales del proyecto (sección 6.1). */
 @Component

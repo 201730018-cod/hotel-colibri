@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.reserva;
+package mx.hotelcolibri.api.dto;
 
 import jakarta.validation.constraints.NotBlank;
 

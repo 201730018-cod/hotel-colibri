@@ -1,4 +1,4 @@
-package mx.hotelcolibri.api.reserva;
+package mx.hotelcolibri.api.entity;
 
 /**
  * Ciclo de vida de una reserva (sección 6.3) y su equivalente en schema.org

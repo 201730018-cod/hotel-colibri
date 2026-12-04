@@ -16,3 +16,6 @@ api/target/
 # Credenciales locales
 .env
 *.local.properties
+
+# Archivos temporales de Office / visores de PDF
+~$*

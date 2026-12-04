@@ -66,6 +66,16 @@ hotel-colibri/
 │   ├── pagos_service.py        ← servicio SOAP de pagos (puerto 8002)
 │   └── requirements.txt
 ├── api/                        ← proyecto Spring Boot (sin la carpeta target/)
+│   ├── src/main/java/mx/hotelcolibri/api/
+│   │   ├── controller/         ← endpoints REST (HabitacionController, ReservaController, CicloReservaController...)
+│   │   ├── service/            ← reglas de negocio (HabitacionService, ReservaService, CicloReservaService...)
+│   │   ├── repository/         ← acceso a MySQL con Spring Data JPA
+│   │   ├── entity/             ← entidades JPA y enums (Habitacion, Huesped, Reserva, EstadoReserva...)
+│   │   ├── dto/                ← cuerpos de las peticiones con sus validaciones (ReservaRequest, PagoRequest...)
+│   │   ├── soap/               ← clientes de los servicios SOAP (DivisasClient, PagosClient)
+│   │   ├── error/              ← traducción de errores a ProblemDetail
+│   │   ├── semantica/          ← conversión a JSON-LD (schema.org)
+│   │   └── config/             ← configuración de los clientes SOAP y datos iniciales
 │   └── src/main/resources/wsdl/  ← divisas.wsdl y pagos.wsdl
 ├── docs/
 │   ├── arquitectura_y_diseno.pdf
