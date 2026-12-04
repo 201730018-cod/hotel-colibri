@@ -2,7 +2,7 @@
   "info": {
     "name": "Hotel Colibrí - API REST",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Casos de prueba del proyecto final (Avance 1). Ejecutar en orden con los tres servicios encendidos."
+    "description": "Proyecto final de Arquitectura Orientada a Servicios.\n\nRequisitos: divisas_service.py (8001), pagos_service.py (8002) y la API (8080) encendidos, con la base de datos vacía (las reservas se numeran desde 1).\n\nEjecutar la carpeta '18 casos obligatorios' en orden, de arriba a abajo. Cada petición tiene guardada como ejemplo la respuesta obtenida."
   },
   "variable": [
     {
@@ -65,10 +65,10 @@
       ]
     },
     {
-      "name": "Casos obligatorios (Avance 1)",
+      "name": "18 casos obligatorios (sección 8)",
       "item": [
         {
-          "name": "Caso 01 - Monedas disponibles",
+          "name": "Caso 01 - Consultar las monedas disponibles",
           "request": {
             "method": "GET",
             "header": [],
@@ -81,11 +81,40 @@
                 "divisas"
               ]
             },
-            "description": "200 · al menos MXN, USD, EUR y CAD"
-          }
+            "description": "Resultado esperado: 200 · al menos MXN, USD, EUR y CAD"
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/divisas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "divisas"
+                  ]
+                },
+                "description": "Resultado esperado: 200 · al menos MXN, USD, EUR y CAD"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n    \"monedaBase\": \"MXN\",\n    \"monedas\": [\n        \"MXN\",\n        \"USD\",\n        \"EUR\",\n        \"CAD\"\n    ]\n}"
+            }
+          ]
         },
         {
-          "name": "Caso 02 - Crear reserva 102 (15-18 ene 2027)",
+          "name": "Caso 02 - Crear una reserva de la habitación 102 para 2 huéspedes, del 15 al 18 de enero de 2027",
           "request": {
             "method": "POST",
             "header": [
@@ -103,7 +132,7 @@
                 "reservas"
               ]
             },
-            "description": "201 · Location · PENDIENTE · total 5,400.00 MXN",
+            "description": "Resultado esperado: 201 · Location · PENDIENTE · total 5,400.00 MXN",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"numeroHabitacion\": \"102\",\n  \"fechaEntrada\": \"2027-01-15\",\n  \"fechaSalida\": \"2027-01-18\",\n  \"numHuespedes\": 2,\n  \"huesped\": {\n    \"nombre\": \"Ana Torres\",\n    \"email\": \"ana@correo.mx\",\n    \"telefono\": \"5512345678\"\n  }\n}",
@@ -113,10 +142,57 @@
                 }
               }
             }
-          }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas"
+                  ]
+                },
+                "description": "Resultado esperado: 201 · Location · PENDIENTE · total 5,400.00 MXN",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numeroHabitacion\": \"102\",\n  \"fechaEntrada\": \"2027-01-15\",\n  \"fechaSalida\": \"2027-01-18\",\n  \"numHuespedes\": 2,\n  \"huesped\": {\n    \"nombre\": \"Ana Torres\",\n    \"email\": \"ana@correo.mx\",\n    \"telefono\": \"5512345678\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Location",
+                  "value": "http://localhost:8080/api/v1/reservas/1"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"LodgingReservation\",\"reservationId\":\"RES-1\",\"reservationStatus\":\"https://schema.org/ReservationPending\",\"checkinTime\":\"2027-01-15\",\"checkoutTime\":\"2027-01-18\",\"numAdults\":2,\"underName\":{\"@type\":\"Person\",\"identifier\":\"1\",\"name\":\"Ana Torres\",\"email\":\"ana@correo.mx\",\"telephone\":\"5512345678\"},\"reservationFor\":{\"@type\":\"HotelRoom\",\"identifier\":\"102\",\"name\":\"Habitación 102 · DOBLE\"},\"totalPrice\":5400.00,\"priceCurrency\":\"MXN\",\"estadoHotel\":\"PENDIENTE\"}"
+            }
+          ]
         },
         {
-          "name": "Caso 03 - Reserva traslapada 102 (17-19 ene)",
+          "name": "Caso 03 - Crear otra reserva de la 102 del 17 al 19 de enero de 2027",
           "request": {
             "method": "POST",
             "header": [
@@ -134,7 +210,7 @@
                 "reservas"
               ]
             },
-            "description": "409 · habitación ocupada",
+            "description": "Resultado esperado: 409 · habitación ocupada",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"numeroHabitacion\": \"102\",\n  \"fechaEntrada\": \"2027-01-17\",\n  \"fechaSalida\": \"2027-01-19\",\n  \"numHuespedes\": 2,\n  \"huesped\": {\n    \"nombre\": \"Ana Torres\",\n    \"email\": \"ana@correo.mx\",\n    \"telefono\": \"5512345678\"\n  }\n}",
@@ -144,10 +220,53 @@
                 }
               }
             }
-          }
+          },
+          "response": [
+            {
+              "name": "409 Conflict",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas"
+                  ]
+                },
+                "description": "Resultado esperado: 409 · habitación ocupada",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numeroHabitacion\": \"102\",\n  \"fechaEntrada\": \"2027-01-17\",\n  \"fechaSalida\": \"2027-01-19\",\n  \"numHuespedes\": 2,\n  \"huesped\": {\n    \"nombre\": \"Ana Torres\",\n    \"email\": \"ana@correo.mx\",\n    \"telefono\": \"5512345678\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/problem+json"
+                }
+              ],
+              "body": "{\n    \"detail\": \"La habitación 102 ya está reservada en esas fechas\",\n    \"instance\": \"/api/v1/reservas\",\n    \"status\": 409,\n    \"title\": \"Habitación ocupada\"\n}"
+            }
+          ]
         },
         {
-          "name": "Caso 04 - Salida anterior a la entrada",
+          "name": "Caso 04 - Crear una reserva con salida anterior a la entrada",
           "request": {
             "method": "POST",
             "header": [
@@ -165,7 +284,7 @@
                 "reservas"
               ]
             },
-            "description": "400",
+            "description": "Resultado esperado: 400",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"numeroHabitacion\": \"101\",\n  \"fechaEntrada\": \"2027-02-10\",\n  \"fechaSalida\": \"2027-02-05\",\n  \"numHuespedes\": 1,\n  \"huesped\": {\n    \"nombre\": \"Ana Torres\",\n    \"email\": \"ana@correo.mx\",\n    \"telefono\": \"5512345678\"\n  }\n}",
@@ -175,10 +294,53 @@
                 }
               }
             }
-          }
+          },
+          "response": [
+            {
+              "name": "400 Bad Request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas"
+                  ]
+                },
+                "description": "Resultado esperado: 400",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numeroHabitacion\": \"101\",\n  \"fechaEntrada\": \"2027-02-10\",\n  \"fechaSalida\": \"2027-02-05\",\n  \"numHuespedes\": 1,\n  \"huesped\": {\n    \"nombre\": \"Ana Torres\",\n    \"email\": \"ana@correo.mx\",\n    \"telefono\": \"5512345678\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/problem+json"
+                }
+              ],
+              "body": "{\n    \"detail\": \"La fecha de salida debe ser posterior a la de entrada\",\n    \"instance\": \"/api/v1/reservas\",\n    \"status\": 400,\n    \"title\": \"Datos inválidos\"\n}"
+            }
+          ]
         },
         {
-          "name": "Caso 05 - 4 huéspedes en la 102",
+          "name": "Caso 05 - Crear una reserva de 4 huéspedes en la habitación 102",
           "request": {
             "method": "POST",
             "header": [
@@ -196,7 +358,7 @@
                 "reservas"
               ]
             },
-            "description": "422 · capacidad excedida",
+            "description": "Resultado esperado: 422 · capacidad excedida",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"numeroHabitacion\": \"102\",\n  \"fechaEntrada\": \"2027-03-01\",\n  \"fechaSalida\": \"2027-03-03\",\n  \"numHuespedes\": 4,\n  \"huesped\": {\n    \"nombre\": \"Ana Torres\",\n    \"email\": \"ana@correo.mx\",\n    \"telefono\": \"5512345678\"\n  }\n}",
@@ -206,10 +368,53 @@
                 }
               }
             }
-          }
+          },
+          "response": [
+            {
+              "name": "422 Unprocessable Content",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas"
+                  ]
+                },
+                "description": "Resultado esperado: 422 · capacidad excedida",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numeroHabitacion\": \"102\",\n  \"fechaEntrada\": \"2027-03-01\",\n  \"fechaSalida\": \"2027-03-03\",\n  \"numHuespedes\": 4,\n  \"huesped\": {\n    \"nombre\": \"Ana Torres\",\n    \"email\": \"ana@correo.mx\",\n    \"telefono\": \"5512345678\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/problem+json"
+                }
+              ],
+              "body": "{\n    \"detail\": \"La habitación 102 admite máximo 2 huésped(es) y se solicitaron 4\",\n    \"instance\": \"/api/v1/reservas\",\n    \"status\": 422,\n    \"title\": \"Capacidad excedida\"\n}"
+            }
+          ]
         },
         {
-          "name": "Caso 06a - Cotizar en USD",
+          "name": "Caso 06a - Cotizar la reserva del caso 2 en USD",
           "request": {
             "method": "GET",
             "header": [],
@@ -230,11 +435,48 @@
                 }
               ]
             },
-            "description": "200 · 300.00 USD"
-          }
+            "description": "Resultado esperado: 200 · 300.00 USD · 257.14 EUR · 415.38 CAD"
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/1/cotizacion?moneda=USD",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "1",
+                    "cotizacion"
+                  ],
+                  "query": [
+                    {
+                      "key": "moneda",
+                      "value": "USD"
+                    }
+                  ]
+                },
+                "description": "Resultado esperado: 200 · 300.00 USD · 257.14 EUR · 415.38 CAD"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"PriceSpecification\",\"price\":300.00,\"priceCurrency\":\"USD\",\"reservationId\":\"RES-1\",\"precioOriginal\":{\"@type\":\"PriceSpecification\",\"price\":5400.00,\"priceCurrency\":\"MXN\"}}"
+            }
+          ]
         },
         {
-          "name": "Caso 06b - Cotizar en EUR",
+          "name": "Caso 06b - Cotizar la reserva del caso 2 en EUR",
           "request": {
             "method": "GET",
             "header": [],
@@ -255,11 +497,48 @@
                 }
               ]
             },
-            "description": "200 · 257.14 EUR"
-          }
+            "description": "Resultado esperado: 200 · 300.00 USD · 257.14 EUR · 415.38 CAD"
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/1/cotizacion?moneda=EUR",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "1",
+                    "cotizacion"
+                  ],
+                  "query": [
+                    {
+                      "key": "moneda",
+                      "value": "EUR"
+                    }
+                  ]
+                },
+                "description": "Resultado esperado: 200 · 300.00 USD · 257.14 EUR · 415.38 CAD"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"PriceSpecification\",\"price\":257.14,\"priceCurrency\":\"EUR\",\"reservationId\":\"RES-1\",\"precioOriginal\":{\"@type\":\"PriceSpecification\",\"price\":5400.00,\"priceCurrency\":\"MXN\"}}"
+            }
+          ]
         },
         {
-          "name": "Caso 06c - Cotizar en CAD",
+          "name": "Caso 06c - Cotizar la reserva del caso 2 en CAD",
           "request": {
             "method": "GET",
             "header": [],
@@ -280,11 +559,48 @@
                 }
               ]
             },
-            "description": "200 · 415.38 CAD"
-          }
+            "description": "Resultado esperado: 200 · 300.00 USD · 257.14 EUR · 415.38 CAD"
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/1/cotizacion?moneda=CAD",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "1",
+                    "cotizacion"
+                  ],
+                  "query": [
+                    {
+                      "key": "moneda",
+                      "value": "CAD"
+                    }
+                  ]
+                },
+                "description": "Resultado esperado: 200 · 300.00 USD · 257.14 EUR · 415.38 CAD"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"PriceSpecification\",\"price\":415.38,\"priceCurrency\":\"CAD\",\"reservationId\":\"RES-1\",\"precioOriginal\":{\"@type\":\"PriceSpecification\",\"price\":5400.00,\"priceCurrency\":\"MXN\"}}"
+            }
+          ]
         },
         {
-          "name": "Caso 07 - Cotizar en JPY",
+          "name": "Caso 07 - Cotizar la reserva del caso 2 en JPY",
           "request": {
             "method": "GET",
             "header": [],
@@ -305,11 +621,774 @@
                 }
               ]
             },
-            "description": "400 · moneda no soportada"
-          }
+            "description": "Resultado esperado: 400 · moneda no soportada"
+          },
+          "response": [
+            {
+              "name": "400 Bad Request",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/1/cotizacion?moneda=JPY",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "1",
+                    "cotizacion"
+                  ],
+                  "query": [
+                    {
+                      "key": "moneda",
+                      "value": "JPY"
+                    }
+                  ]
+                },
+                "description": "Resultado esperado: 400 · moneda no soportada"
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/problem+json"
+                }
+              ],
+              "body": "{\n    \"detail\": \"La moneda 'JPY' no está soportada. Monedas disponibles: MXN, USD, EUR, CAD\",\n    \"instance\": \"/api/v1/reservas/1/cotizacion\",\n    \"status\": 400,\n    \"title\": \"Moneda no soportada\",\n    \"codigo\": \"MonedaNoSoportada\"\n}"
+            }
+          ]
         },
         {
-          "name": "Caso 14 - Disponibles 15-18 ene para 2",
+          "name": "Caso 08 - Registrar la llegada de la reserva del caso 2 (todavía pendiente)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1/llegada",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1",
+                "llegada"
+              ]
+            },
+            "description": "Resultado esperado: 409 · transición inválida"
+          },
+          "response": [
+            {
+              "name": "409 Conflict",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/1/llegada",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "1",
+                    "llegada"
+                  ]
+                },
+                "description": "Resultado esperado: 409 · transición inválida"
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/problem+json"
+                }
+              ],
+              "body": "{\n    \"detail\": \"No se puede registrar la llegada de la reserva RES-1 porque está PENDIENTE\",\n    \"instance\": \"/api/v1/reservas/1/llegada\",\n    \"status\": 409,\n    \"title\": \"Transición de estado inválida\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Caso 09 - Pagar la reserva del caso 2 en USD con tok_aprobada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1/pago",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1",
+                "pago"
+              ]
+            },
+            "description": "Resultado esperado: 200 · CONFIRMADA · folio de pago · 300.00 USD",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"moneda\": \"USD\",\n  \"tokenTarjeta\": \"tok_aprobada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/1/pago",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "1",
+                    "pago"
+                  ]
+                },
+                "description": "Resultado esperado: 200 · CONFIRMADA · folio de pago · 300.00 USD",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"moneda\": \"USD\",\n  \"tokenTarjeta\": \"tok_aprobada\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"LodgingReservation\",\"reservationId\":\"RES-1\",\"reservationStatus\":\"https://schema.org/ReservationConfirmed\",\"checkinTime\":\"2027-01-15\",\"checkoutTime\":\"2027-01-18\",\"numAdults\":2,\"underName\":{\"@type\":\"Person\",\"identifier\":\"1\",\"name\":\"Ana Torres\",\"email\":\"ana@correo.mx\",\"telephone\":\"5512345678\"},\"reservationFor\":{\"@type\":\"HotelRoom\",\"identifier\":\"102\",\"name\":\"Habitación 102 · DOBLE\"},\"totalPrice\":5400.00,\"priceCurrency\":\"MXN\",\"estadoHotel\":\"CONFIRMADA\",\"pago\":{\"folioPago\":\"PAG-000001\",\"monedaPago\":\"USD\",\"montoPagado\":300.00,\"estadoPago\":\"APROBADO\"}}"
+            }
+          ]
+        },
+        {
+          "name": "Caso 10 - Pagar otra vez la misma reserva",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1/pago",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1",
+                "pago"
+              ]
+            },
+            "description": "Resultado esperado: 409",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"moneda\": \"USD\",\n  \"tokenTarjeta\": \"tok_aprobada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "409 Conflict",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/1/pago",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "1",
+                    "pago"
+                  ]
+                },
+                "description": "Resultado esperado: 409",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"moneda\": \"USD\",\n  \"tokenTarjeta\": \"tok_aprobada\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/problem+json"
+                }
+              ],
+              "body": "{\n    \"detail\": \"No se puede pagar la reserva RES-1 porque está CONFIRMADA\",\n    \"instance\": \"/api/v1/reservas/1/pago\",\n    \"status\": 409,\n    \"title\": \"Transición de estado inválida\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Caso 11 (prep) - Preparación del caso 11: crear otra reserva (habitación 101)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            },
+            "description": "Resultado esperado: 201",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroHabitacion\": \"101\",\n  \"fechaEntrada\": \"2027-02-01\",\n  \"fechaSalida\": \"2027-02-03\",\n  \"numHuespedes\": 1,\n  \"huesped\": {\n    \"nombre\": \"Luis Pérez\",\n    \"email\": \"luis@correo.mx\",\n    \"telefono\": \"5598765432\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas"
+                  ]
+                },
+                "description": "Resultado esperado: 201",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numeroHabitacion\": \"101\",\n  \"fechaEntrada\": \"2027-02-01\",\n  \"fechaSalida\": \"2027-02-03\",\n  \"numHuespedes\": 1,\n  \"huesped\": {\n    \"nombre\": \"Luis Pérez\",\n    \"email\": \"luis@correo.mx\",\n    \"telefono\": \"5598765432\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Location",
+                  "value": "http://localhost:8080/api/v1/reservas/2"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"LodgingReservation\",\"reservationId\":\"RES-2\",\"reservationStatus\":\"https://schema.org/ReservationPending\",\"checkinTime\":\"2027-02-01\",\"checkoutTime\":\"2027-02-03\",\"numAdults\":1,\"underName\":{\"@type\":\"Person\",\"identifier\":\"2\",\"name\":\"Luis Pérez\",\"email\":\"luis@correo.mx\",\"telephone\":\"5598765432\"},\"reservationFor\":{\"@type\":\"HotelRoom\",\"identifier\":\"101\",\"name\":\"Habitación 101 · SENCILLA\"},\"totalPrice\":2400.00,\"priceCurrency\":\"MXN\",\"estadoHotel\":\"PENDIENTE\"}"
+            }
+          ]
+        },
+        {
+          "name": "Caso 11 - Pagar otra reserva con tok_fondos_insuficientes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/2/pago",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "2",
+                "pago"
+              ]
+            },
+            "description": "Resultado esperado: 422 · la reserva sigue PENDIENTE",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"moneda\": \"MXN\",\n  \"tokenTarjeta\": \"tok_fondos_insuficientes\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "422 Unprocessable Content",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/2/pago",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "2",
+                    "pago"
+                  ]
+                },
+                "description": "Resultado esperado: 422 · la reserva sigue PENDIENTE",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"moneda\": \"MXN\",\n  \"tokenTarjeta\": \"tok_fondos_insuficientes\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/problem+json"
+                }
+              ],
+              "body": "{\n    \"detail\": \"Pago rechazado: Fondos insuficientes\",\n    \"instance\": \"/api/v1/reservas/2/pago\",\n    \"status\": 422,\n    \"title\": \"Pago rechazado\",\n    \"codigo\": \"PagoRechazado\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Caso 11 (verif) - Verificación del caso 11: la reserva 2 sigue PENDIENTE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "2"
+              ]
+            },
+            "description": "Resultado esperado: 200 · PENDIENTE"
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "2"
+                  ]
+                },
+                "description": "Resultado esperado: 200 · PENDIENTE"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"LodgingReservation\",\"reservationId\":\"RES-2\",\"reservationStatus\":\"https://schema.org/ReservationPending\",\"checkinTime\":\"2027-02-01\",\"checkoutTime\":\"2027-02-03\",\"numAdults\":1,\"underName\":{\"@type\":\"Person\",\"identifier\":\"2\",\"name\":\"Luis Pérez\",\"email\":\"luis@correo.mx\",\"telephone\":\"5598765432\"},\"reservationFor\":{\"@type\":\"HotelRoom\",\"identifier\":\"101\",\"name\":\"Habitación 101 · SENCILLA\"},\"totalPrice\":2400.00,\"priceCurrency\":\"MXN\",\"estadoHotel\":\"PENDIENTE\"}"
+            }
+          ]
+        },
+        {
+          "name": "Caso 12 - Facturar la reserva del caso 2 con el RFC XAXX010101000",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1/factura",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1",
+                "factura"
+              ]
+            },
+            "description": "Resultado esperado: 200 o 201 · folio de factura",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rfc\": \"XAXX010101000\",\n  \"razonSocial\": \"Ana Torres\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/1/factura",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "1",
+                    "factura"
+                  ]
+                },
+                "description": "Resultado esperado: 200 o 201 · folio de factura",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rfc\": \"XAXX010101000\",\n  \"razonSocial\": \"Ana Torres\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Location",
+                  "value": "http://localhost:8080/api/v1/reservas/1"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"LodgingReservation\",\"reservationId\":\"RES-1\",\"reservationStatus\":\"https://schema.org/ReservationConfirmed\",\"checkinTime\":\"2027-01-15\",\"checkoutTime\":\"2027-01-18\",\"numAdults\":2,\"underName\":{\"@type\":\"Person\",\"identifier\":\"1\",\"name\":\"Ana Torres\",\"email\":\"ana@correo.mx\",\"telephone\":\"5512345678\"},\"reservationFor\":{\"@type\":\"HotelRoom\",\"identifier\":\"102\",\"name\":\"Habitación 102 · DOBLE\"},\"totalPrice\":5400.00,\"priceCurrency\":\"MXN\",\"estadoHotel\":\"CONFIRMADA\",\"pago\":{\"folioPago\":\"PAG-000001\",\"monedaPago\":\"USD\",\"montoPagado\":300.00,\"estadoPago\":\"APROBADO\"},\"folioFactura\":\"FAC-000001\"}"
+            }
+          ]
+        },
+        {
+          "name": "Caso 13 (prep) - Preparación del caso 13: crear otra reserva (habitación 201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            },
+            "description": "Resultado esperado: 201",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroHabitacion\": \"201\",\n  \"fechaEntrada\": \"2027-03-10\",\n  \"fechaSalida\": \"2027-03-12\",\n  \"numHuespedes\": 3,\n  \"huesped\": {\n    \"nombre\": \"Luis Pérez\",\n    \"email\": \"luis@correo.mx\",\n    \"telefono\": \"5598765432\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas"
+                  ]
+                },
+                "description": "Resultado esperado: 201",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numeroHabitacion\": \"201\",\n  \"fechaEntrada\": \"2027-03-10\",\n  \"fechaSalida\": \"2027-03-12\",\n  \"numHuespedes\": 3,\n  \"huesped\": {\n    \"nombre\": \"Luis Pérez\",\n    \"email\": \"luis@correo.mx\",\n    \"telefono\": \"5598765432\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Location",
+                  "value": "http://localhost:8080/api/v1/reservas/3"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"LodgingReservation\",\"reservationId\":\"RES-3\",\"reservationStatus\":\"https://schema.org/ReservationPending\",\"checkinTime\":\"2027-03-10\",\"checkoutTime\":\"2027-03-12\",\"numAdults\":3,\"underName\":{\"@type\":\"Person\",\"identifier\":\"2\",\"name\":\"Luis Pérez\",\"email\":\"luis@correo.mx\",\"telephone\":\"5598765432\"},\"reservationFor\":{\"@type\":\"HotelRoom\",\"identifier\":\"201\",\"name\":\"Habitación 201 · SUITE\"},\"totalPrice\":7000.00,\"priceCurrency\":\"MXN\",\"estadoHotel\":\"PENDIENTE\"}"
+            }
+          ]
+        },
+        {
+          "name": "Caso 13 (pago) - Preparación del caso 13: pagar esa reserva",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/3/pago",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "3",
+                "pago"
+              ]
+            },
+            "description": "Resultado esperado: 200 · CONFIRMADA",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"moneda\": \"EUR\",\n  \"tokenTarjeta\": \"tok_aprobada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/3/pago",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "3",
+                    "pago"
+                  ]
+                },
+                "description": "Resultado esperado: 200 · CONFIRMADA",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"moneda\": \"EUR\",\n  \"tokenTarjeta\": \"tok_aprobada\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"LodgingReservation\",\"reservationId\":\"RES-3\",\"reservationStatus\":\"https://schema.org/ReservationConfirmed\",\"checkinTime\":\"2027-03-10\",\"checkoutTime\":\"2027-03-12\",\"numAdults\":3,\"underName\":{\"@type\":\"Person\",\"identifier\":\"2\",\"name\":\"Luis Pérez\",\"email\":\"luis@correo.mx\",\"telephone\":\"5598765432\"},\"reservationFor\":{\"@type\":\"HotelRoom\",\"identifier\":\"201\",\"name\":\"Habitación 201 · SUITE\"},\"totalPrice\":7000.00,\"priceCurrency\":\"MXN\",\"estadoHotel\":\"CONFIRMADA\",\"pago\":{\"folioPago\":\"PAG-000002\",\"monedaPago\":\"EUR\",\"montoPagado\":333.33,\"estadoPago\":\"APROBADO\"}}"
+            }
+          ]
+        },
+        {
+          "name": "Caso 13 - Facturar la reserva con un RFC inválido (otra reserva pagada)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/3/factura",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "3",
+                "factura"
+              ]
+            },
+            "description": "Resultado esperado: 400",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rfc\": \"ABC123\",\n  \"razonSocial\": \"Luis Pérez\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "400 Bad Request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/3/factura",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "3",
+                    "factura"
+                  ]
+                },
+                "description": "Resultado esperado: 400",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rfc\": \"ABC123\",\n  \"razonSocial\": \"Luis Pérez\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/problem+json"
+                }
+              ],
+              "body": "{\n    \"detail\": \"El RFC 'ABC123' no tiene un formato válido (3 o 4 letras, 6 dígitos y 3 caracteres alfanuméricos)\",\n    \"instance\": \"/api/v1/reservas/3/factura\",\n    \"status\": 400,\n    \"title\": \"RFC inválido\",\n    \"codigo\": \"RfcInvalido\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Caso 14 - Consultar las habitaciones disponibles del 15 al 18 de enero de 2027 para 2 huéspedes",
           "request": {
             "method": "GET",
             "header": [],
@@ -336,11 +1415,232 @@
                 }
               ]
             },
-            "description": "200 · la habitación 102 no aparece"
-          }
+            "description": "Resultado esperado: 200 · la habitación 102 no aparece"
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/habitaciones?entrada=2027-01-15&salida=2027-01-18&huespedes=2",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "habitaciones"
+                  ],
+                  "query": [
+                    {
+                      "key": "entrada",
+                      "value": "2027-01-15"
+                    },
+                    {
+                      "key": "salida",
+                      "value": "2027-01-18"
+                    },
+                    {
+                      "key": "huespedes",
+                      "value": "2"
+                    }
+                  ]
+                },
+                "description": "Resultado esperado: 200 · la habitación 102 no aparece"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[{\"@context\":\"https://schema.org\",\"@type\":\"HotelRoom\",\"identifier\":\"201\",\"name\":\"Habitación 201 · SUITE\",\"occupancy\":{\"@type\":\"QuantitativeValue\",\"maxValue\":4},\"offers\":{\"@type\":\"Offer\",\"price\":3500.00,\"priceCurrency\":\"MXN\"},\"tipoHabitacion\":\"SUITE\",\"activa\":true}]"
+            }
+          ]
         },
         {
-          "name": "Caso 17 - Consultar una reserva (JSON-LD)",
+          "name": "Caso 15 - Cancelar la reserva del caso 2",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1/cancelacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1",
+                "cancelacion"
+              ]
+            },
+            "description": "Resultado esperado: 200 · CANCELADA · el pago queda REEMBOLSADO"
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/1/cancelacion",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "1",
+                    "cancelacion"
+                  ]
+                },
+                "description": "Resultado esperado: 200 · CANCELADA · el pago queda REEMBOLSADO"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"LodgingReservation\",\"reservationId\":\"RES-1\",\"reservationStatus\":\"https://schema.org/ReservationCancelled\",\"checkinTime\":\"2027-01-15\",\"checkoutTime\":\"2027-01-18\",\"numAdults\":2,\"underName\":{\"@type\":\"Person\",\"identifier\":\"1\",\"name\":\"Ana Torres\",\"email\":\"ana@correo.mx\",\"telephone\":\"5512345678\"},\"reservationFor\":{\"@type\":\"HotelRoom\",\"identifier\":\"102\",\"name\":\"Habitación 102 · DOBLE\"},\"totalPrice\":5400.00,\"priceCurrency\":\"MXN\",\"estadoHotel\":\"CANCELADA\",\"pago\":{\"folioPago\":\"PAG-000001\",\"monedaPago\":\"USD\",\"montoPagado\":300.00,\"estadoPago\":\"REEMBOLSADO\"},\"folioFactura\":\"FAC-000001\"}"
+            }
+          ]
+        },
+        {
+          "name": "Caso 15 (verif) - Verificación del caso 15: estado del pago en el servicio de pagos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/1/pago",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "1",
+                "pago"
+              ]
+            },
+            "description": "Resultado esperado: 200 · REEMBOLSADO"
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/1/pago",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "1",
+                    "pago"
+                  ]
+                },
+                "description": "Resultado esperado: 200 · REEMBOLSADO"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"reservationId\":\"RES-1\",\"folioPago\":\"PAG-000001\",\"monedaPago\":\"USD\",\"montoPagado\":300.00,\"estadoPago\":\"REEMBOLSADO\"}"
+            }
+          ]
+        },
+        {
+          "name": "Caso 16 - Repetir el caso 3 después de la cancelación",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas"
+              ]
+            },
+            "description": "Resultado esperado: 201 · las fechas quedaron libres",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroHabitacion\": \"102\",\n  \"fechaEntrada\": \"2027-01-17\",\n  \"fechaSalida\": \"2027-01-19\",\n  \"numHuespedes\": 2,\n  \"huesped\": {\n    \"nombre\": \"Ana Torres\",\n    \"email\": \"ana@correo.mx\",\n    \"telefono\": \"5512345678\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas"
+                  ]
+                },
+                "description": "Resultado esperado: 201 · las fechas quedaron libres",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"numeroHabitacion\": \"102\",\n  \"fechaEntrada\": \"2027-01-17\",\n  \"fechaSalida\": \"2027-01-19\",\n  \"numHuespedes\": 2,\n  \"huesped\": {\n    \"nombre\": \"Ana Torres\",\n    \"email\": \"ana@correo.mx\",\n    \"telefono\": \"5512345678\"\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Location",
+                  "value": "http://localhost:8080/api/v1/reservas/4"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"LodgingReservation\",\"reservationId\":\"RES-4\",\"reservationStatus\":\"https://schema.org/ReservationPending\",\"checkinTime\":\"2027-01-17\",\"checkoutTime\":\"2027-01-19\",\"numAdults\":2,\"underName\":{\"@type\":\"Person\",\"identifier\":\"1\",\"name\":\"Ana Torres\",\"email\":\"ana@correo.mx\",\"telephone\":\"5512345678\"},\"reservationFor\":{\"@type\":\"HotelRoom\",\"identifier\":\"102\",\"name\":\"Habitación 102 · DOBLE\"},\"totalPrice\":3600.00,\"priceCurrency\":\"MXN\",\"estadoHotel\":\"PENDIENTE\"}"
+            }
+          ]
+        },
+        {
+          "name": "Caso 17 - Consultar una reserva",
           "request": {
             "method": "GET",
             "header": [],
@@ -354,22 +1654,52 @@
                 "1"
               ]
             },
-            "description": "200 · @context y @type LodgingReservation"
-          }
+            "description": "Resultado esperado: 200 · JSON-LD con @context y @type: LodgingReservation"
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "1"
+                  ]
+                },
+                "description": "Resultado esperado: 200 · JSON-LD con @context y @type: LodgingReservation"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"LodgingReservation\",\"reservationId\":\"RES-1\",\"reservationStatus\":\"https://schema.org/ReservationCancelled\",\"checkinTime\":\"2027-01-15\",\"checkoutTime\":\"2027-01-18\",\"numAdults\":2,\"underName\":{\"@type\":\"Person\",\"identifier\":\"1\",\"name\":\"Ana Torres\",\"email\":\"ana@correo.mx\",\"telephone\":\"5512345678\"},\"reservationFor\":{\"@type\":\"HotelRoom\",\"identifier\":\"102\",\"name\":\"Habitación 102 · DOBLE\"},\"totalPrice\":5400.00,\"priceCurrency\":\"MXN\",\"estadoHotel\":\"CANCELADA\",\"pago\":{\"folioPago\":\"PAG-000001\",\"monedaPago\":\"USD\",\"montoPagado\":300.00,\"estadoPago\":\"REEMBOLSADO\"},\"folioFactura\":\"FAC-000001\"}"
+            }
+          ]
         },
         {
-          "name": "Caso 18 - Cotizar con divisas apagado",
+          "name": "Caso 18 - Detener el servicio de divisas y cotizar una reserva",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/reservas/1/cotizacion?moneda=USD",
+              "raw": "{{baseUrl}}/reservas/4/cotizacion?moneda=USD",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "reservas",
-                "1",
+                "4",
                 "cotizacion"
               ],
               "query": [
@@ -379,282 +1709,566 @@
                 }
               ]
             },
-            "description": "Detener divisas_service.py antes de enviar. 503 · sin trazas internas"
-          }
-        }
-      ]
-    },
-    {
-      "name": "Habitaciones",
-      "item": [
-        {
-          "name": "Listar habitaciones",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/habitaciones",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "habitaciones"
-              ]
-            },
-            "description": ""
-          }
-        },
-        {
-          "name": "Consultar habitación 102",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/habitaciones/102",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "habitaciones",
-                "102"
-              ]
-            },
-            "description": ""
-          }
-        },
-        {
-          "name": "Alta de habitación 301",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/habitaciones",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "habitaciones"
-              ]
-            },
-            "description": "",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"numero\": \"301\",\n  \"tipo\": \"SUITE\",\n  \"capacidad\": 3,\n  \"precioPorNoche\": 4200.0\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Modificar habitación 301",
-          "request": {
-            "method": "PUT",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/habitaciones/301",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "habitaciones",
-                "301"
-              ]
-            },
-            "description": "",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"numero\": \"301\",\n  \"tipo\": \"SUITE\",\n  \"capacidad\": 3,\n  \"precioPorNoche\": 4500.0,\n  \"activa\": true\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Desactivar / eliminar habitación 301",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/habitaciones/301",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "habitaciones",
-                "301"
-              ]
-            },
-            "description": ""
-          }
-        }
-      ]
-    },
-    {
-      "name": "Huéspedes",
-      "item": [
-        {
-          "name": "Listar huéspedes",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/huespedes",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "huespedes"
-              ]
-            },
-            "description": ""
-          }
-        },
-        {
-          "name": "Alta de huésped",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/huespedes",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "huespedes"
-              ]
-            },
-            "description": "",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Luis Pérez\",\n  \"email\": \"luis@correo.mx\",\n  \"telefono\": \"5598765432\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Alta con correo inválido (400)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/huespedes",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "huespedes"
-              ]
-            },
-            "description": "",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Luis\",\n  \"email\": \"correo-mal\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        },
-        {
-          "name": "Consultar huésped 1",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/huespedes/1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "huespedes",
-                "1"
-              ]
-            },
-            "description": ""
-          }
-        }
-      ]
-    },
-    {
-      "name": "Reservas",
-      "item": [
-        {
-          "name": "Listar reservas PENDIENTE",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/reservas?estado=PENDIENTE",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "reservas"
-              ],
-              "query": [
+            "description": "ANTES DE ENVIAR: detener divisas_service.py (Ctrl + C). Resultado esperado: 503 · sin trazas internas"
+          },
+          "response": [
+            {
+              "name": "503 Service Unavailable",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/4/cotizacion?moneda=USD",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "4",
+                    "cotizacion"
+                  ],
+                  "query": [
+                    {
+                      "key": "moneda",
+                      "value": "USD"
+                    }
+                  ]
+                },
+                "description": "ANTES DE ENVIAR: detener divisas_service.py (Ctrl + C). Resultado esperado: 503 · sin trazas internas"
+              },
+              "status": "Service Unavailable",
+              "code": 503,
+              "_postman_previewlanguage": "json",
+              "header": [
                 {
-                  "key": "estado",
-                  "value": "PENDIENTE"
+                  "key": "Content-Type",
+                  "value": "application/problem+json"
                 }
-              ]
-            },
-            "description": ""
-          }
-        },
+              ],
+              "body": "{\n    \"detail\": \"El servicio de divisas no está disponible. Intente más tarde.\",\n    \"instance\": \"/api/v1/reservas/4/cotizacion\",\n    \"status\": 503,\n    \"title\": \"Servicio no disponible\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ciclo de vida (pruebas adicionales)",
+      "item": [
         {
-          "name": "Listar reservas del huésped 1",
+          "name": "Registrar la llegada de la reserva 3 (CONFIRMADA)",
           "request": {
-            "method": "GET",
+            "method": "POST",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/reservas?huespedId=1",
+              "raw": "{{baseUrl}}/reservas/3/llegada",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
-                "reservas"
-              ],
-              "query": [
-                {
-                  "key": "huespedId",
-                  "value": "1"
-                }
+                "reservas",
+                "3",
+                "llegada"
               ]
             },
-            "description": ""
-          }
+            "description": "Resultado esperado: 200 · EN_CURSO"
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/3/llegada",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "3",
+                    "llegada"
+                  ]
+                },
+                "description": "Resultado esperado: 200 · EN_CURSO"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"LodgingReservation\",\"reservationId\":\"RES-3\",\"reservationStatus\":\"https://schema.org/ReservationConfirmed\",\"checkinTime\":\"2027-03-10\",\"checkoutTime\":\"2027-03-12\",\"numAdults\":3,\"underName\":{\"@type\":\"Person\",\"identifier\":\"2\",\"name\":\"Luis Pérez\",\"email\":\"luis@correo.mx\",\"telephone\":\"5598765432\"},\"reservationFor\":{\"@type\":\"HotelRoom\",\"identifier\":\"201\",\"name\":\"Habitación 201 · SUITE\"},\"totalPrice\":7000.00,\"priceCurrency\":\"MXN\",\"estadoHotel\":\"EN_CURSO\",\"pago\":{\"folioPago\":\"PAG-000002\",\"monedaPago\":\"EUR\",\"montoPagado\":333.33,\"estadoPago\":\"APROBADO\"}}"
+            }
+          ]
+        },
+        {
+          "name": "Cancelar la reserva 3 (EN_CURSO)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/3/cancelacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "3",
+                "cancelacion"
+              ]
+            },
+            "description": "Resultado esperado: 409 · transición inválida"
+          },
+          "response": [
+            {
+              "name": "409 Conflict",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/3/cancelacion",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "3",
+                    "cancelacion"
+                  ]
+                },
+                "description": "Resultado esperado: 409 · transición inválida"
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/problem+json"
+                }
+              ],
+              "body": "{\n    \"detail\": \"No se puede cancelar la reserva RES-3 porque está EN_CURSO\",\n    \"instance\": \"/api/v1/reservas/3/cancelacion\",\n    \"status\": 409,\n    \"title\": \"Transición de estado inválida\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Registrar la salida de la reserva 3 (EN_CURSO)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/3/salida",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "3",
+                "salida"
+              ]
+            },
+            "description": "Resultado esperado: 200 · FINALIZADA"
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/3/salida",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "3",
+                    "salida"
+                  ]
+                },
+                "description": "Resultado esperado: 200 · FINALIZADA"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"LodgingReservation\",\"reservationId\":\"RES-3\",\"reservationStatus\":\"https://schema.org/ReservationConfirmed\",\"checkinTime\":\"2027-03-10\",\"checkoutTime\":\"2027-03-12\",\"numAdults\":3,\"underName\":{\"@type\":\"Person\",\"identifier\":\"2\",\"name\":\"Luis Pérez\",\"email\":\"luis@correo.mx\",\"telephone\":\"5598765432\"},\"reservationFor\":{\"@type\":\"HotelRoom\",\"identifier\":\"201\",\"name\":\"Habitación 201 · SUITE\"},\"totalPrice\":7000.00,\"priceCurrency\":\"MXN\",\"estadoHotel\":\"FINALIZADA\",\"pago\":{\"folioPago\":\"PAG-000002\",\"monedaPago\":\"EUR\",\"montoPagado\":333.33,\"estadoPago\":\"APROBADO\"}}"
+            }
+          ]
+        },
+        {
+          "name": "Facturar la reserva 3 (FINALIZADA) con RFC válido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/3/factura",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "3",
+                "factura"
+              ]
+            },
+            "description": "Resultado esperado: 201 · folio de factura",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rfc\": \"XAXX010101000\",\n  \"razonSocial\": \"Luis Pérez\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/3/factura",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "3",
+                    "factura"
+                  ]
+                },
+                "description": "Resultado esperado: 201 · folio de factura",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rfc\": \"XAXX010101000\",\n  \"razonSocial\": \"Luis Pérez\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Location",
+                  "value": "http://localhost:8080/api/v1/reservas/3"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"LodgingReservation\",\"reservationId\":\"RES-3\",\"reservationStatus\":\"https://schema.org/ReservationConfirmed\",\"checkinTime\":\"2027-03-10\",\"checkoutTime\":\"2027-03-12\",\"numAdults\":3,\"underName\":{\"@type\":\"Person\",\"identifier\":\"2\",\"name\":\"Luis Pérez\",\"email\":\"luis@correo.mx\",\"telephone\":\"5598765432\"},\"reservationFor\":{\"@type\":\"HotelRoom\",\"identifier\":\"201\",\"name\":\"Habitación 201 · SUITE\"},\"totalPrice\":7000.00,\"priceCurrency\":\"MXN\",\"estadoHotel\":\"FINALIZADA\",\"pago\":{\"folioPago\":\"PAG-000002\",\"monedaPago\":\"EUR\",\"montoPagado\":333.33,\"estadoPago\":\"APROBADO\"},\"folioFactura\":\"FAC-000002\"}"
+            }
+          ]
+        },
+        {
+          "name": "Facturar otra vez la reserva 3",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/3/factura",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "3",
+                "factura"
+              ]
+            },
+            "description": "Resultado esperado: 409 · factura duplicada",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rfc\": \"XAXX010101000\",\n  \"razonSocial\": \"Luis Pérez\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "409 Conflict",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/3/factura",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "3",
+                    "factura"
+                  ]
+                },
+                "description": "Resultado esperado: 409 · factura duplicada",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"rfc\": \"XAXX010101000\",\n  \"razonSocial\": \"Luis Pérez\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/problem+json"
+                }
+              ],
+              "body": "{\n    \"detail\": \"La reserva RES-3 ya fue facturada con el folio FAC-000002\",\n    \"instance\": \"/api/v1/reservas/3/factura\",\n    \"status\": 409,\n    \"title\": \"Factura duplicada\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Cancelar la reserva 2 (PENDIENTE, sin reembolso)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/2/cancelacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "2",
+                "cancelacion"
+              ]
+            },
+            "description": "Resultado esperado: 200 · CANCELADA"
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/2/cancelacion",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "2",
+                    "cancelacion"
+                  ]
+                },
+                "description": "Resultado esperado: 200 · CANCELADA"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\"@context\":\"https://schema.org\",\"@type\":\"LodgingReservation\",\"reservationId\":\"RES-2\",\"reservationStatus\":\"https://schema.org/ReservationCancelled\",\"checkinTime\":\"2027-02-01\",\"checkoutTime\":\"2027-02-03\",\"numAdults\":1,\"underName\":{\"@type\":\"Person\",\"identifier\":\"2\",\"name\":\"Luis Pérez\",\"email\":\"luis@correo.mx\",\"telephone\":\"5598765432\"},\"reservationFor\":{\"@type\":\"HotelRoom\",\"identifier\":\"101\",\"name\":\"Habitación 101 · SENCILLA\"},\"totalPrice\":2400.00,\"priceCurrency\":\"MXN\",\"estadoHotel\":\"CANCELADA\"}"
+            }
+          ]
+        },
+        {
+          "name": "Pagar con un token inválido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/4/pago",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "4",
+                "pago"
+              ]
+            },
+            "description": "Resultado esperado: 422 · token inválido",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"moneda\": \"MXN\",\n  \"tokenTarjeta\": \"tok_inventado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "422 Unprocessable Content",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/4/pago",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "4",
+                    "pago"
+                  ]
+                },
+                "description": "Resultado esperado: 422 · token inválido",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"moneda\": \"MXN\",\n  \"tokenTarjeta\": \"tok_inventado\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/problem+json"
+                }
+              ],
+              "body": "{\n    \"detail\": \"El token de tarjeta 'tok_inventado' no es válido\",\n    \"instance\": \"/api/v1/reservas/4/pago\",\n    \"status\": 422,\n    \"title\": \"Token de tarjeta inválido\",\n    \"codigo\": \"TokenInvalido\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Pagar en una moneda no soportada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reservas/4/pago",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reservas",
+                "4",
+                "pago"
+              ]
+            },
+            "description": "Resultado esperado: 400 · moneda no soportada",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"moneda\": \"JPY\",\n  \"tokenTarjeta\": \"tok_aprobada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "400 Bad Request",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/reservas/4/pago",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "reservas",
+                    "4",
+                    "pago"
+                  ]
+                },
+                "description": "Resultado esperado: 400 · moneda no soportada",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"moneda\": \"JPY\",\n  \"tokenTarjeta\": \"tok_aprobada\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/problem+json"
+                }
+              ],
+              "body": "{\n    \"detail\": \"La moneda 'JPY' no está soportada. Monedas disponibles: MXN, USD, EUR, CAD\",\n    \"instance\": \"/api/v1/reservas/4/pago\",\n    \"status\": 400,\n    \"title\": \"Moneda no soportada\",\n    \"codigo\": \"MonedaNoSoportada\"\n}"
+            }
+          ]
         }
       ]
     }

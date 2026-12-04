@@ -50,6 +50,10 @@ public class Reserva {
     @Column(name = "monto_pagado", precision = 12, scale = 2)
     private BigDecimal montoPagado;
 
+    /** Estado del pago en el servicio de pagos: APROBADO o REEMBOLSADO. */
+    @Column(name = "estado_pago", length = 12)
+    private String estadoPago;
+
     @Column(name = "folio_factura", length = 20)
     private String folioFactura;
 
@@ -87,6 +91,8 @@ public class Reserva {
     public void setMonedaPago(String monedaPago) { this.monedaPago = monedaPago; }
     public BigDecimal getMontoPagado() { return montoPagado; }
     public void setMontoPagado(BigDecimal montoPagado) { this.montoPagado = montoPagado; }
+    public String getEstadoPago() { return estadoPago; }
+    public void setEstadoPago(String estadoPago) { this.estadoPago = estadoPago; }
     public String getFolioFactura() { return folioFactura; }
     public void setFolioFactura(String folioFactura) { this.folioFactura = folioFactura; }
 }

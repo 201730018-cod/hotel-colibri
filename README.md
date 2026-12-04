@@ -16,21 +16,46 @@ Cliente (Postman) ──HTTP/JSON-LD──▶ API REST :8080 ──SOAP──▶
 |---|---|
 | Jack Brandon Espinosa Nuñez | _(por completar)_ |
 | Roberto Lievana Perez | _(por completar)_ |
-| Jaqueline Lopoez Alvarez | _(por completar)_ |
+| Jaqueline Lopez Alvarez | _(por completar)_ |
 
-## Estado del proyecto (Avance 1)
+## Estado del proyecto
 
 - [x] Servicio SOAP de **divisas** con su WSDL (`listarMonedas`, `obtenerTipoCambio`, `convertir` y sus Faults)
 - [x] Servicio SOAP de **pagos y facturación** con su WSDL (`autorizarPago`, `consultarPago`, `reembolsarPago`, `emitirFactura` y sus Faults)
 - [x] API: habitaciones (alta, consulta, modificación, desactivación y disponibilidad)
 - [x] API: huéspedes (alta, consulta y modificación)
-- [x] API: reservas (crear con reglas 1–5, incluida la de **no traslape**; consultar; listar con filtros)
+- [x] API: reservas (crear con las reglas 1–5, incluida la de **no traslape**; consultar; listar con filtros)
 - [x] API: cotización (`GET /api/v1/reservas/{id}/cotizacion?moneda=USD`) y monedas (`GET /api/v1/divisas`)
+- [x] API: **ciclo de vida completo**: pagar (composición divisas + pagos), facturar, cancelar con reembolso, check-in y check-out
 - [x] Errores con ProblemDetail (400, 404, 409, 422, 502, 503) sin trazas internas
 - [x] Respuestas JSON-LD con vocabulario schema.org
 - [x] Documentación OpenAPI (Swagger UI)
-- [ ] Pagar (composición divisas + pagos), facturar, cancelar con reembolso, check-in y check-out
-- [ ] Colección de Postman con los 18 casos y evidencias
+- [x] Colección de Postman con los **18 casos** (cada uno con su respuesta guardada como ejemplo) y evidencias
+
+## Recursos de la API
+
+Base: `http://localhost:8080/api/v1`
+
+| Método | URI | Descripción |
+|---|---|---|
+| GET | `/habitaciones` | Lista las habitaciones |
+| GET | `/habitaciones?entrada=2027-01-15&salida=2027-01-18&huespedes=2` | Habitaciones disponibles |
+| GET · PUT · DELETE | `/habitaciones/{numero}` | Consultar, modificar, desactivar (o eliminar si no tiene reservas) |
+| POST | `/habitaciones` | Alta de habitación |
+| GET · POST | `/huespedes` · GET · PUT `/huespedes/{id}` | Huéspedes |
+| POST | `/reservas` | Crear reserva (201 + Location, estado PENDIENTE) |
+| GET | `/reservas?estado=PENDIENTE&huespedId=1` | Listar reservas con filtros opcionales |
+| GET | `/reservas/{id}` | Consultar reserva (JSON-LD `LodgingReservation`) |
+| GET | `/divisas` | Monedas disponibles |
+| GET | `/reservas/{id}/cotizacion?moneda=USD` | Cotizar en otra moneda |
+| POST | `/reservas/{id}/pago` | Pagar `{"moneda":"USD","tokenTarjeta":"tok_aprobada"}` → CONFIRMADA |
+| GET | `/reservas/{id}/pago` | Estado del pago en el servicio de pagos |
+| POST | `/reservas/{id}/factura` | Facturar `{"rfc":"XAXX010101000","razonSocial":"..."}` |
+| POST | `/reservas/{id}/cancelacion` | Cancelar (si estaba CONFIRMADA, reembolsa el pago) |
+| POST | `/reservas/{id}/llegada` | Check-in: CONFIRMADA → EN_CURSO |
+| POST | `/reservas/{id}/salida` | Check-out: EN_CURSO → FINALIZADA |
+
+Cualquier transición de estado no permitida responde **409 Conflict**.
 
 ## Estructura
 
@@ -44,8 +69,9 @@ hotel-colibri/
 │   └── src/main/resources/wsdl/  ← divisas.wsdl y pagos.wsdl
 ├── docs/
 │   ├── arquitectura_y_diseno.pdf
-│   ├── hotel-colibri.postman_collection.json
-│   ├── evidencias_avance1.pdf  ← capturas del Avance 1 en un solo documento
+│   ├── hotel-colibri.postman_collection.json  ← los 18 casos con sus respuestas de ejemplo
+│   ├── evidencias_18_casos.pdf ← petición y respuesta de cada caso de prueba
+│   ├── evidencias_avance1.pdf  ← capturas del Avance 1
 │   └── evidencias/             ← capturas de Postman
 └── README.md
 ```
@@ -109,7 +135,12 @@ Las clases del cliente SOAP se **generan a partir de los WSDL** al compilar (plu
 
 ## 4. Pruebas
 
-Importar en Postman `docs/hotel-colibri.postman_collection.json` y ejecutar las peticiones en orden. Los casos usan fechas de enero de 2027; si ya pasaron, hay que ajustarlas.
+1. Importar en Postman `docs/hotel-colibri.postman_collection.json`.
+2. Partir de una base de datos **vacía**, porque los casos suponen que las reservas se numeran desde 1. En MySQL: `DROP DATABASE hotel_colibri;` y reiniciar la API.
+3. Ejecutar la carpeta **"18 casos obligatorios (sección 8)"** en orden, de arriba a abajo. Se puede hacer una por una o con **Run folder** (Collection Runner).
+4. Antes del **caso 18**, detener `divisas_service.py` con `Ctrl + C`.
+
+Cada petición tiene guardada como **ejemplo** la respuesta obtenida, y en `docs/evidencias_18_casos.pdf` está la petición y la respuesta de cada caso. Los casos usan fechas de enero a marzo de 2027; si ya pasaron, hay que ajustarlas.
 
 Ejemplo para crear una reserva:
 

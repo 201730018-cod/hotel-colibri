@@ -94,6 +94,7 @@ public final class JsonLd {
             pago.put("folioPago", r.getFolioPago());
             pago.put("monedaPago", r.getMonedaPago());
             pago.put("montoPagado", r.getMontoPagado());
+            pago.put("estadoPago", r.getEstadoPago());
             m.put("pago", pago);
         }
         if (r.getFolioFactura() != null) {
